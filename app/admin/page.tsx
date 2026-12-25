@@ -89,10 +89,23 @@ export default function AdminSettings() {
     }
   }
 
+  const handleLogout = async () => {
+    try {
+      await fetch("/api/admin/logout", { method: "POST" })
+    } finally {
+      window.location.href = "/admin/login"
+    }
+  }
+
   return (
     <div className="max-w-2xl mx-auto px-4 py-16">
       <div className="bg-card rounded-lg border border-border p-8">
-        <h1 className="text-3xl font-bold text-foreground mb-8">Contact Information</h1>
+        <div className="flex items-center justify-between mb-8">
+          <h1 className="text-3xl font-bold text-foreground">Contact Information</h1>
+          <Button type="button" variant="outline" onClick={handleLogout}>
+            ออกจากระบบ
+          </Button>
+        </div>
 
         <form onSubmit={handleSubmit} className="space-y-6">
           {/* Name Section */}
